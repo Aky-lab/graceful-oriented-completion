@@ -2,7 +2,7 @@
 
 [Manuscript](paper.pdf) · [LaTeX](paper.tex) · [Changelog](CHANGELOG.md)
 
-**Public preprint v1.1.** Akram Younso, project director and contact person. [Contact](mailto:AkramYounso@protonmail.com).
+**Public preprint v1.2.** Akram Younso, project director and contact person. [Contact](mailto:AkramYounso@protonmail.com).
 
 For each sufficiently large order the theorem gives one sublinear leaf budget for all trees of that order. Both endpoints of any specified oriented edge can receive the extreme labels in the prescribed order. At a fixed final order, any chosen connected subtree of the required size containing that edge can be retained while the other vertices are reattached as leaves.
 

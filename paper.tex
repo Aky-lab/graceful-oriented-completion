@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,microtype,fancyhdr,xcolor}
 \definecolor{ink}{HTML}{155667}
 \usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)},pdftitle={Graceful completion of trees by a sublinear number of leaves}]{hyperref}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Graceful completion by leaves}\fancyhead[R]{\small v1.1}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Graceful completion by leaves}\fancyhead[R]{\small v1.2}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -20,7 +20,7 @@
 \medskip
 Akram Younso\\
 {\small Project director and contact person\\
-\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}\quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad v1.1}
+\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}\quad $\cdot$ \quad 14 December 2026 \quad $\cdot$ \quad v1.2}
 \end{center}
 \begin{abstract}
 Every tree with $m$ edges can be made graceful by attaching $o(m)$ new leaves directly to its vertices. The number added can be chosen uniformly at each sufficiently large order. Any ordered pair of adjacent vertices can receive zero and the maximum. Every budget from a uniform sublinear threshold through a small positive fraction works, even with a prescribed set of forbidden hosts away from these endpoints. At fixed order this permits a graceful repair by moving a sublinear number of vertices as leaves. We pack small components by treating a vertex label and its difference to a high-degree neighbor as a single request. A short interval left vacant in advance handles the longest missing differences. A weighted packing estimate near the two ends of the label interval then gives Hall's condition for the remaining leaves.
@@ -64,7 +64,7 @@ Fix $0<s<\min(10^{-8},\varepsilon/10)$ and put
  H&=\lfloor s^2 M/4\rfloor,& c&=s^9,& p&=s-10s^5 .
 \end{aligned}
 \]
-Write $E=[0,H-1]\cup[M-H,M-1]$ for the critical labels. Split positive lengths $d$ by their deficit $h=M-1-d$ into two windows of interest
+Here $W=M+J-1$ is always the maximum label. Edge sets will be denoted by $E(T)$, whereas the following $E$ consists of numerical labels. Write $E=[0,H-1]\cup[M-H,M-1]$ for the critical labels. Split positive lengths $d$ by their deficit $h=M-1-d$ into two windows of interest
 \[
  F_1=\{d: K\le h<H\},\qquad F_2=\{d:H\le h<M/2\}.
 \]
@@ -119,6 +119,12 @@ Put $b=1/((1-4s^5)M)$. We have
 \[
  2Z\ge(1-2c)M-4-2(K+w)\ge(1-4s^5)M,\qquad nb<1-p.
 \]
+Indeed $K\le s^5M+1$, $2w\le cM/10$ and $2c+c/10< s^5$. Thus the rounding losses of at most six are absorbed by the remaining $s^5M$ for sufficiently large $M$. Also
+\[
+ (1-p)(1-4s^5)-(1-s)=s^5(6+4s-40s^5)>0.
+\]
+Use $n/M\le1-s$ here, or absorb the $O(1/M)$ perturbation in Section~9.
+
 A label has point mass at most $1/(2Z)\le b$ by the orientation and the unique possible $z$ for each offset. The same holds for a contact length by translation or reflection. An internal length is $M-1-2z-U-U'$. Exactly half the offset pairs have the required parity, giving the same upper bound. Except for a label and its own contact length, two distinct numerical slots have joint point mass $O(n^{-2})$. Conditional on $z$ and the orientation, their equations in the independent offsets have rank two. Indeed their supports are single vertices or distinct pairs of adjacent vertices. Fixing all but two suitable offsets leaves at most one solution.
 
 \paragraph{Grouping requests.}
@@ -136,12 +142,14 @@ Only unreserved merged objects of the selected index are available in a chosen b
 
 Each block has bounded size as a set of possible objects. Pair weights involving an index and a numerical object are $O(1/n)$, as are those for rank-two requests summed over all components. In the remaining case a label $x$ and contact length $d$ determine the unique separator label $x-d$. Its unmerged contact count is $o(n)$, so their pair weight is $o(n)$. Lemma~\ref{round} now applies. A matching uses disjoint physical resources by the rule for each block.
 
+To spell out the uniformity, component size is at most $L$, so testing any pair of objects involves at most $O(L^2)$ choices of request positions per component. For an index paired with an object only one component contributes. For two independent equations the total is $O(n/M^2)$. In the dependent unmerged case it is $O(b\max_i t_i)$ with the maximum restricted to surviving unmerged indices. Those outside the growing list have $t_i\le n/r_n$, and the discarded intermediate indices contribute nothing. Thus the maximum tends to zero before the availability draw. The constants $B,L$ and the number of large indices are fixed, giving bounded blocks even with the merged objects. We use Lemma~\ref{round} with objective bound $4L$ and tolerance $\eta=c$.
+
 \paragraph{Lower bound on the objective.}
 Before exclusions sample all components, counting slots with multiplicity. For a label of depth $y\in[\lceil2cM\rceil,H-1]$ every offset permits $z=y-U$, giving mass $1/(2Z)\ge1/M$. For an internal length in $F_1$ every integral $z=(h-U-U')/2$ is admissible, giving the same mass by parity. A low contact needs a label of depth $h-a_i$ in the preceding range. A reflected contact needs $J+h$, attainable for every offset once $h\ge K+w$. Thus we lose at most $w$ lengths from this window. For the other depths all offsets are admissible, so each of the three slot types has mass at least $1/M$ there.
 
 For $F_2$ omit deficits within $4K$ of $J,2J,M/2-J,M/2$, at most $40s^5M$ integers for large $M$. Then $h/2$ avoids the deleted depths with room for the offsets. The low contact depth $h-a_i$ avoids both the deleted depths and the central cutoff. So does the reflected depth $\min(J+h,M-1-J-h)$, since $h\ge H$ and the switch of ends is near $M/2-J$. These margins dominate $w$ and $cM$. The same point lower bound follows.
 
-Put $V=|E|+|F_1|+s^2|F_2|\le2s^2M$. There are $n-|S|$ mobile vertices and at least $n-1-|S|$ edges outside the induced forest on $S$. The weighted loss from $F_2$ is at most $40s^7M$. The missing end depths, first-window exceptions, separator and rounding losses together cost at most $20cM$. Thus the matching has value at least
+Put $V=|E|+|F_1|+s^2|F_2|\le2s^2M$. There are $n-|S|$ mobile vertices and at least $n-1-|S|$ edges outside the induced forest on $S$. The weighted loss from $F_2$ is at most $40s^7M$. The missing end depths, first-window exceptions, separator and rounding losses together cost at most $20cM$. For detail, removing fewer than $2cM+1$ depths at each end and $w$ deficits costs at most $4cM+2+w$ in the lower estimate, since the comparison density per slot is $1/M$ and there are at most $M$ slots of either type in the tree. Replacing the two counts by $n$ costs at most $|S|+(|S|+1)V/M$. The earlier exclusions, rounding tolerance and integral endpoint errors together fit in the remaining $20cM$ allowance. Since $c=s^9$, the two error budgets total at most $60s^7M$. Thus the matching has value at least
 \[
  n+(n/M)V-60s^7M. \tag{1}
 \]
@@ -162,7 +170,7 @@ Let $X$ be the vacancies in $[0,M-1]$ and $D$ the unused lengths in $[1,M-1]$. R
  |(D\dif D_0)\cap F_2|&\le500s^5M,\label{second}\\
  |X\dif X_0|&\le20s^5M,\qquad |D\dif D_0|\le3s^2M.\label{global}
 \end{align}
-For \eqref{second} divide the unused weight bound by $s^2$. For \eqref{global} use $|X|=M-n+1$, $|D|\le |X|+J$, reserve sizes $pM+o(M)$ and the consumed reserve bound. The possible excess $J$ in the global length count is precisely why we need \eqref{second}.
+In the first window unused unreserved resources cost at most $R$ and occupied reserves at most $3R$. Even their sum is below $500s^7 M$. For \eqref{second} divide the unused weight bound by $s^2$. For \eqref{global} use $|X|=M-n+1$, $|D|\le |X|+J$, reserve sizes $pM+o(M)$ and the consumed reserve bound. The possible excess $J$ in the global length count is precisely why we need \eqref{second}.
 
 \section{Matching lengths to new leaves}
 For each unused length $d\in[M,W-1]$ attach a leaf at $d$ to $v$. Let $Y$ consist of positions in this interval whose lengths were already used. These positions are vacant and $|D|=|X|+|Y|$ by counting, since $W$ is used on $vu$. For each $d\in D$ with deficit $h<K$ place a leaf at $J+h$ adjacent to $u$, since $W-(J+h)=d$. Remove these positions and lengths from $X,D$ to form $X',D'$.
@@ -176,14 +184,14 @@ If $K\le h<H$, every candidate and host is in $E$ and none is in the band. The r
  |D'\cap[d,M-1]|&\le p(h+1)+501s^7M,\\
  \deg(d)&\ge 2p(1-p)(h+1)-1501s^7M.
 \end{align*}
-The degree exceeds the tail bound since $p(1-2p)K>2002s^7M$.
+Each reserve test incurs at most $M^{2/3}\le s^7M$ for sufficiently large $M$. An edited label affects at most three candidate tests and an edited length changes the tail by at most one. This gives $1501=3\cdot500+1$ and $501=500+1$. Also $p(1-2p)>.99s$ and $K\ge s^5M$, so the leading margin exceeds $.99s^6M$, larger than $2002s^7M$. The degree exceeds the tail bound since $p(1-2p)K>2002s^7M$.
 
 \paragraph{Other lengths.}
 For $h\ge H$, use \eqref{global} for labels and subtract at most $K$ candidates removed in the band. This gives
 \[
  \deg(d)\ge p(1-p)L_d-63s^5M .
 \]
-When $L_d<M$, the remaining length tail lies in $F_1\cup F_2$. Thus by \eqref{near} and \eqref{second},
+Here three times the global label error, the deleted band and the concentration error cost at most $(60+2+1)s^5M$. When $L_d<M$, the remaining length tail lies in $F_1\cup F_2$. Thus by \eqref{near} and \eqref{second},
 \[
  |D'\cap[d,M-1]|\le p(h+1)+1001s^5M.
 \]
@@ -214,7 +222,7 @@ First keep $s$ fixed. The forced placements up to the last matching use only $v,
 
 For $K\le h<H$ the margin over the tail bound is at least $p(1-2p)K-2002s^7M>s^6M/2$. For the other nonsaturated lengths it is at least $p(1-2p)H-1064s^5M>s^3M/8$. The saturated lengths have degree above $0.9pM$ and the vacancies above $0.3pM$ by the displayed estimates of Section~8, for large $M$. Hence all comparisons used in Hall's argument persist. The proof even permits arbitrary deletions with these row and column bounds after seeing the injection.
 
-Take $\delta=10^{-10}$. Fix $0<\alpha<\delta$. If there are arbitrarily large failures with $\alpha n\le r\le\delta n$, pass to a subsequence on which $r/n\to\lambda\in[\alpha,\delta]$. Choose $s>0$ with $(s+s^2)/(1-s)=\lambda$. This strictly increasing function starts at zero and exceeds $s$, so $s<10^{-8}$. Put $M=\lfloor n/(1-s)\rfloor$, $J=n+r-M$, so $W=n+r-1$ and $J=s^2M+o(M)$. Use the construction with these actual integer parameters and the original $K,H,c,p$. In Section~5 the number of removed depths is independent of the location of the deleted interval. In Section~6 the excluded neighborhoods of $J,2J,M/2-J$ follow the actual $J$, and $J/H\to4$. The weighted shortfall estimate uses $n/M=1-s+O(1/M)$. In Sections~7 and 8 the terms using the size of $J$ have fixed slack, and the band identity $W-(J+h)=M-1-h$ remains exact. Thus all estimates apply. Finally $r/n<2s$ eventually, so $r^6/(10^4 n^5)<s^6M/10$. This contradicts failure.
+Take $\delta=10^{-10}$. Fix $0<\alpha<\delta$. If there are arbitrarily large failures with $\alpha n\le r\le\delta n$, pass to a subsequence on which $r/n\to\lambda\in[\alpha,\delta]$. Choose $s>0$ with $(s+s^2)/(1-s)=\lambda$. This strictly increasing function starts at zero and exceeds $s$, so $s<10^{-8}$. Put $M=\lfloor n/(1-s)\rfloor$, $J=n+r-M$, so $W=n+r-1$ and $J=s^2M+o(M)$. Use the construction with these actual integer parameters and the original $K,H,c,p$. In Section~5 the number of removed depths is independent of the location of the deleted interval. In Section~6 the excluded neighborhoods of $J,2J,M/2-J$ follow the actual $J$, and $J/H\to4$. The weighted shortfall estimate uses $n/M=1-s+O(1/M)$. In Sections~7 and 8 the terms using the size of $J$ have fixed slack, and the band identity $W-(J+h)=M-1-h$ remains exact. Thus all estimates apply. Finally $r/n<2s$ eventually, so $r^6/(10^4 n^5)<s^6M/10$. The sixth power comes from multiplying the reserve probability of order $s$ by the shortest untreated deficit of order $s^5M$. The factor $10^4$ leaves slack even after replacing $r/n$ by $2s$ since $2^6/10^4<1/10$. This is a sufficient deletion budget with no assertion of sharpness. This contradicts failure.
 
 Apply the conclusion successively with $\alpha=\delta/2^i$, $i\ge1$, increasing the order thresholds strictly. On each resulting interval take $r_0(n)=\max(\lceil\alpha n\rceil,\lceil n^{9/10}\rceil)$. This gives both assertions.
 \end{proof}
@@ -265,6 +273,8 @@ The separate margin check uses exact rational arithmetic for the forbidden-paren
 
 \paragraph{Open questions.}
 Can one give an explicit sublinear function bounding the required number of leaves? Can the forbidden set have size proportional to the number added? Even when the retained subtree is prescribed, the completion does not restore arbitrary deleted branches.
+\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-oriented-completion/releases/tag/v1.2}{versioned release} contains the TeX source, PDF and local checks with reproduction instructions. These checks cover only the stated parts of the argument.
+
 \begin{thebibliography}{9}\small
 \bibitem{dumas} J.~Dumas, \emph{Almost all trees are graceful}, 2026.
 \href{https://aixiv.online/pdf/2612.03218}{aiXiv:2612.03218}.
@@ -272,7 +282,7 @@ Can one give an explicit sublinear function bounding the required number of leav
 \href{https://arxiv.org/abs/2511.11331}{arXiv:2511.11331}.
 \bibitem{oke} O.~Okechukwu, \emph{Graceful supertrees with at most $2m-\operatorname{diam}(T)$ edges}, 2026.
 \href{https://arxiv.org/abs/2611.01340}{arXiv:2611.01340}.
-\bibitem{two} A.~Younso (project director), \emph{Graceful leaf extensions with two adjacent anchors}, 2026. \href{https://github.com/Aky-lab/graceful-two-anchors/releases/tag/v1.1}{Release v1.1}.
+\bibitem{two} A.~Younso (project director), \emph{Graceful leaf extensions with two adjacent anchors}, 2026. \href{https://github.com/Aky-lab/graceful-two-anchors/releases/tag/v1.2}{Release v1.2}.
 \bibitem{poly} A.~Younso (project director), \emph{Polynomial thresholds for graceful leaf extensions of arbitrary trees}, 2026.
 \href{https://hexagonmath.org/2611.01141}{Hexagon 2611.01141}.
 \bibitem{large} A. Younso (project director), \emph{Every sufficiently large tree is graceful}, \href{https://aixiv.science/abs/aixiv.261213.000015}{aiXiv 261213.000015}, 2026.
