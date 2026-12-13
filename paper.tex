@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{155667}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)},pdftitle={Graceful completion of trees by a sublinear number of leaves}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Graceful completion by leaves}\fancyhead[R]{\small v1.1}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dif}{\mathbin{\triangle}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Graceful completion of trees by a\\[4pt] sublinear number of leaves\par}
+\medskip
+Akram Younso\\
+{\small Project director and contact person\\
+\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}\quad $\cdot$ \quad 13 December 2026 \quad $\cdot$ \quad v1.1}
+\end{center}
+\begin{abstract}
+Every tree with $m$ edges can be made graceful by attaching $o(m)$ new leaves directly to its vertices. The number added can be chosen uniformly at each sufficiently large order. Any ordered pair of adjacent vertices can receive zero and the maximum. Every budget from a uniform sublinear threshold through a small positive fraction works, even with a prescribed set of forbidden hosts away from these endpoints. At fixed order this permits a graceful repair by moving a sublinear number of vertices as leaves. We pack small components by treating a vertex label and its difference to a high-degree neighbor as a single request. A short interval left vacant in advance handles the longest missing differences. A weighted packing estimate near the two ends of the label interval then gives Hall's condition for the remaining leaves.
+\end{abstract}
+
+\section{The completion problem}
+A graceful labeling of a tree with $q$ edges is a bijection onto the integers $[0,q]$ whose absolute edge differences, called lengths, are distinct. They then exhaust $[1,q]$. All intervals below are integral. A rainbow injection requires distinct lengths but may leave gaps in the label interval.
+
+\begin{theorem}\label{main}
+For every $\varepsilon>0$ and all sufficiently large $m$ there is an integer $r=r(m,\varepsilon)$ with $0\le r\le\varepsilon m$ having the following property. Given any $m$-edge tree $T$ and any ordered adjacent pair $(v,u)$ in $T$, one can attach exactly $r$ new leaves to vertices of $T$ and label the resulting tree gracefully with $v$ at $0$ and $u$ at $m+r$.
+\end{theorem}
+
+Taking the least such common budget at each sufficiently large order gives $r=o(m)$. For any larger budget append successive maxima at $v$. This keeps $v$ at zero, whereas $u$ ceases to be maximum. The proof chooses the attachment counts and allows both endpoints to have degree linear in $m$.
+
+\begin{corollary}\label{range}
+Every $n$-vertex tree admits a rainbow injection into $[0,n-1+o(n)]$ with any prescribed vertex at zero.
+\end{corollary}
+\begin{proof}
+Orient an edge out of the prescribed vertex and restrict the labeling given by Theorem~\ref{main} to the original tree.
+\end{proof}
+The distinction between retaining all lengths as distinct and using every label matters. Removing the added vertices does not compress the gaps. In particular the graceful tree conjecture remains open.
+
+\newpage
+\section{Context and proof strategy}
+Letzter, Pokrovskiy and Williams \cite[\S1.1]{lpw} discuss the range-relaxed problem. Their gracesize theorem obtains $(1-o(1))n$ distinct lengths in a bijection on $n$ ranks. Corollary~\ref{range} instead realizes $n-1$ distinct lengths in a slightly larger interval. Dumas \cite{dumas} gives exact gracefulness with a prescribed zero outside an exponentially small fraction of unlabeled trees. We use the small pair-weight principle of \cite[Lemma 7.1]{dumas} and include a proof of the version we need.
+
+For unrestricted graceful supertrees Okechukwu \cite{oke} obtains at most $2m-\operatorname{diam}(T)$ edges. Here every new vertex must be a leaf. For this restriction the two-anchor construction \cite{two} uses at most $7m-15$ new leaves for $m\ge3$ and allows any oriented edge at the extremes. We retain that freedom while reducing the worst-case budget to $o(m)$. The polynomial threshold in \cite{poly} addresses the different problem of accommodating \emph{every} prescribed distribution once its total is large enough. Our asymptotic preprint \cite{large} concerns ordinary gracefulness. It does not impose these two prescribed extreme labels. The present proof is independent and gives no effective rate of convergence.
+
+\paragraph{Plan.}
+Let $n=m+1$. We place $v$ at zero, $u$ at $W=M-1+J$ and all other vertices in $[0,M-1]$. A vacant label $x$ and missing length $d$ can be paired if $x+d$ or $x-d$ is the label of an original vertex. A new leaf at $x$ then supplies $d$. For $d$ between $M$ and $W-1$ we can use $x=d$ at zero. But a length in that range already used at $u$ leaves a high position vacant. We must find other partners for those positions.
+
+The largest remaining lengths below $M$ have very few possible partners. Hence a small global error in the distribution of vacancies can destroy the required matching.
+
+We address this difficulty twice. We leave a band of $K$ consecutive labels starting at $J$ vacant. Lengths $M-1-h$ for $0\le h<K$ can now use label $J+h$ with host $u$. For the other long lengths we control vacancies much more accurately near the ends than in the full interval. A single objective in a fractional matching pays for both the number of vertices placed and the use of these critical positions.
+
+\paragraph{Parameters.}
+Fix $0<s<\min(10^{-8},\varepsilon/10)$ and put
+\[
+\begin{aligned}
+ M&=\lceil n/(1-s)\rceil,& J&=\lceil s^2M\rceil,& K&=\lceil s^5M\rceil,\\
+ H&=\lfloor s^2 M/4\rfloor,& c&=s^9,& p&=s-10s^5 .
+\end{aligned}
+\]
+Write $E=[0,H-1]\cup[M-H,M-1]$ for the critical labels. Split positive lengths $d$ by their deficit $h=M-1-d$ into two windows of interest
+\[
+ F_1=\{d: K\le h<H\},\qquad F_2=\{d:H\le h<M/2\}.
+\]
+All limits are for fixed $s$ as $n\to\infty$. We may argue along a subsequence of purported counterexamples, passing to further subsequences as needed. The budget $W-m$ depends only on $m,s$.
+
+\newpage
+\section{Rounding with independent blocks}
+A fractional matching gives nonnegative weights $w_e$ to nonempty hyperedges with loads $\sum_{e\ni x}w_e\le1$. The pair weight of $x\ne y$ is $\sum_{e\supseteq\{x,y\}}w_e$.
+
+\begin{lemma}\label{round}
+Suppose there are $O(n)$ vertices, edge sizes at most a constant $k$, objective values $a_e\in[0,C]$ for fixed $C$, and maximum pair weight $\delta=o(1)$. Partition the vertices into blocks of bounded size. Each edge meets any block at most once. Independently across blocks choose random sets of available vertices. Each marginal probability $q_x$ is bounded below by a positive constant and dominates the load at $x$. For every fixed $\eta>0$, with probability tending to one there is an available matching of value at least $\sum_e a_e w_e-\eta n$.
+\end{lemma}
+\begin{proof}
+Keep available edges with weights $w_e/\prod_{x\in e}q_x$. The objective has its original expectation and variance $O(n)$, since changing one block affects bounded total weight. Conditional on $x$ available, its expected load is at most one. For each other block the change in this load is at most a constant times the sum of pair weights of $x$ with its members. These bounds have maximum $o(1)$ and sum $O(1)$, so the bounded differences variance estimate gives $o(1)$ uniformly. For conditional load $L$ of mean $\mu\le1$, $\mathbb E(L-1)_+\le\mathbb E|L-\mu|\le\sqrt{\operatorname{Var} L}$. The expected sum of positive excesses is $o(n)$. With high probability we can therefore trim incident weights to restore feasibility at cost $o(n)$. Pair weights are still $o(1)$.
+
+It remains to round an ordinary fractional matching of value $A$. Fill deficient loads to one with dummy singletons of value zero. Give all edges independent Poisson counts of means $t w_e$ for fixed $t>0$. Select real edges of count one meeting no other positive edge, and delete every vertex incident to a positive edge. The expected gain is at least $t e^{-kt} A$. Discard dummies. A set $U$ of at most $k$ vertices survives with probability
+\[
+ \exp\bigl(-t\sum_{e\cap U\ne\varnothing}w_e\bigr)
+ =\exp(-t|U|+O_k(t\delta)),
+\]
+since the sum lies between $|U|-\binom{|U|}{2}\delta$ and $|U|$. Multiply surviving weights by $e^{t(|e|-1)}$. Expected remaining value is at least $e^{-t}A$ before trimming.
+
+Conditional on $x$ surviving, counts away from $x$ remain independent. The new expected load is at most $e^{O_k(t\delta)}$ and its variance is $O_{k,t}(\delta)$. Indeed for incident edges meeting only at $x$, the total weight away from $x$ meeting both remainders is at most $k^2\delta$, giving covariance $O_{k,t}(\delta)$ by the exponential formula. Pairs sharing a second vertex have total product weight at most $k\delta$ by summing first over one edge. Singletons survive deterministically under the conditioning.
+
+Trimming thus costs $o(n)$ in expectation. Pair weights grow by at most $e^{kt}$ per round, so for fixed $R$ rounds these estimates hold uniformly. Expected selected value is at least
+$t e^{-kt}(1-e^{-Rt})A/(1-e^{-t})-o(n)$.
+This is an expectation for the second randomization conditional on the trimmed fractional matching. Some outcome has at least that value. Since $A=O(n)$, take $t$ small and then $R$ large to obtain the claimed accuracy.
+\end{proof}
+
+\newpage
+\section{Separating the large degrees}
+Fix a sufficiently large constant integer $L$ in terms of $c$. Root $T$ at $v$, repeatedly detach a deepest remaining descendant subtree of size at least $L$ and mark its root. There are at most $n/L$ marks and each detached child piece has size below $L$. Include $v,u$ and close the marked set under adding vertices with two neighbors already inside. Each addition creates at least two induced edges in a forest, so the resulting separator $S$ has size at most $2(n/L+1)\le cM/100$. Every component outside $S$ has order at most $L$ and each of its vertices has at most one neighbor in $S$. We call such an edge a contact.
+
+Rank $S$ by decreasing numbers $t_i$ of contacts, padding by zeros. Pass to a subsequence with $t_i/n\to b_i$ for each fixed $i$. Since $\sum t_i\le n$, we have $\sum b_i\le1$. Fix $r$ with $\sum_{i>r} b_i<c/(1000L)$. By diagonal selection choose $r_n\to\infty$ slowly enough that $\sum_{i\le r_n}|t_i/n-b_i|=o(1)$. Set aside for greedy placement all components touching ranks $r<i\le r_n$. They contain at most $cn/500$ vertices for large $n$. Above rank $r_n$ all contact counts are at most $n/r_n=o(n)$.
+
+In the forest on $S$, close the first $r$ vertices together with $v,u$ under the same two-neighbor rule, forming a set $P$ of bounded size. Call a vertex large if its index satisfies $i\le r$ and $b_i>0$. Set aside remaining components touching $P$ outside these large vertices. This costs $o(n)$ vertices by the rank exclusions. Also set aside components with at least two large contacts. Contracting components gives a forest, so at most $r$ such components occur. Pass to a further subsequence on which the remaining large contact counts divided by $n$ converge. Set aside components incident to indices with zero remaining limit, again costing $o(n)$ vertices. No other large counts change. Denote the surviving counts by $t'_i$ and put $f=\sum_i t'_i$.
+
+\paragraph{Separator labels.}
+Give $v,u$ labels $0,W$ and assign the rest of $P$ distinct bounded nonnegative labels with distinct induced lengths. At each step avoid old labels, values giving old lengths and midpoints of pairs of earlier neighbor labels. Let $A$ bound the labels on $P$ other than $W$. Fix a sufficiently large constant block size $B$ after $L,A$, as specified below. Label $S\setminus P$ in rooted forest order above $3B+A$. Each vertex has at most one neighbor in $P$ and one earlier forest neighbor. At most $5|S|+3$ integers are forbidden per step by the same exclusions. Taking least allowed integers keeps all labels except $W$ below $cM/10$. Separator lengths are then below $cM/10$ or above $W-cM/10$. Write $a_i$ for the label at rank $i$.
+
+\newpage
+\section{A fractional packing of components}
+For each component still under consideration choose a common depth $z$ uniformly from
+\[
+ [\lceil cM/2\rceil,\lfloor(1-c)M/2\rfloor-1]\setminus[J-w,J+K-1],
+ \qquad w=2\lfloor cM/40\rfloor .
+\]
+Let $Z$ be the number of choices. Assign the two bipartition classes to opposite ends of $[0,M-1]$ by a fair coin. Independently for each vertex draw $U$ uniformly from $[0,w-1]$ and place it at depth $z+U$ from its end. No label enters the band $[J,J+K-1]$. Each placement requests its component index, all its labels, its internal lengths and each contact length $g_i(x)$ at a mobile label $x$, where $g_i(x)=x-a_i$ for a low separator vertex and $g_i(x)=W-x$ at $u$. Labels and lengths are separate resources. Mobile labels and requested lengths lie between $cM/10$ and $W-cM/10$, avoiding all separator resources. Indeed even an internal length is at least $cM-2w-1$.
+
+\paragraph{Point estimates.}
+Put $b=1/((1-4s^5)M)$. We have
+\[
+ 2Z\ge(1-2c)M-4-2(K+w)\ge(1-4s^5)M,\qquad nb<1-p.
+\]
+A label has point mass at most $1/(2Z)\le b$ by the orientation and the unique possible $z$ for each offset. The same holds for a contact length by translation or reflection. An internal length is $M-1-2z-U-U'$. Exactly half the offset pairs have the required parity, giving the same upper bound. Except for a label and its own contact length, two distinct numerical slots have joint point mass $O(n^{-2})$. Conditional on $z$ and the orientation, their equations in the independent offsets have rank two. Indeed their supports are single vertices or distinct pairs of adjacent vertices. Fixing all but two suitable offsets leaves at most one solution.
+
+\paragraph{Grouping requests.}
+Give both labels and lengths $y$ in $[0,W]$ block number $\lfloor\min(y,W-y)/B\rfloor$. Each block contains at most $2B$ integers. Merge a large contact's label $x$ and length $g_i(x)$ into one object $(i,x)$. Reject placements where they cross blocks. Reflection never crosses. A low shift $a_i\le A$ crosses for at most $2(A+1)(W/B+2)$ values of $x$ by counting boundaries on both halves. Multiply by $b$ for a probability bound. There is at most one large contact per component.
+
+Reject also any two remaining numerical requests in the same block, using $x$ as coordinate for a merged object. Every unmerged contact is low with $a_i>3B$. It shares a block with its label only if $|2x-W-a_i|<B$, costing $O(B/n)$ probability. All other collisions cost $O_{L,c}(B/n)$ per component by summing joint bounds over $O(MB)$ pairs. Component indices have their own singleton blocks.
+
+Use each surviving placement as a hyperedge, with its original probability as weight. The objective is the number of vertices plus labels in $E$ plus lengths in $F_1$ plus $s^2$ times lengths in $F_2$, counting both resources of merged objects separately when applicable. For order $t$ this is at most $t+t+(t-1)+t<4t$. Thus the preliminary exclusions cost at most $4cn/500+o(n)$, and choosing $B$ large makes crossing losses below $cM/10$. Other collisions cost $o(n)$ in total.
+
+\newpage
+\section{Reserves and accuracy at the ends}
+Independently in each block choose index $i$ with probability $t'_i b/(1-p)$ for each surviving large index, leaving it free with the remaining probability. This is possible since $fb\le nb<1-p$. In a chosen block pair each label $x$ with length $g_i(x)$ whenever both belong to that block and are valid resources in $[0,M-1]$ and $[1,W]$ respectively. Other resources are singletons, as are all resources in free blocks. Give every pair or singleton an independent Bernoulli reserve flag of probability $p$ conditional on the indices. Let $X_0,D_0$ be the reserved labels and lengths.
+
+Only unreserved merged objects of the selected index are available in a chosen block, and only unreserved individual resources in a free block. A merged object has availability $t'_i b$ and load at most this by the point estimates. Individual availability is $1-p-fb\ge(n-f)b$, dominating the load since each large contact removes one label and one length slot from the individual counts. Availability is bounded below for used objects by the positive limits and fixed slack. Component indices are always available and have load at most one.
+
+Each block has bounded size as a set of possible objects. Pair weights involving an index and a numerical object are $O(1/n)$, as are those for rank-two requests summed over all components. In the remaining case a label $x$ and contact length $d$ determine the unique separator label $x-d$. Its unmerged contact count is $o(n)$, so their pair weight is $o(n)$. Lemma~\ref{round} now applies. A matching uses disjoint physical resources by the rule for each block.
+
+\paragraph{Lower bound on the objective.}
+Before exclusions sample all components, counting slots with multiplicity. For a label of depth $y\in[\lceil2cM\rceil,H-1]$ every offset permits $z=y-U$, giving mass $1/(2Z)\ge1/M$. For an internal length in $F_1$ every integral $z=(h-U-U')/2$ is admissible, giving the same mass by parity. A low contact needs a label of depth $h-a_i$ in the preceding range. A reflected contact needs $J+h$, attainable for every offset once $h\ge K+w$. Thus we lose at most $w$ lengths from this window. For the other depths all offsets are admissible, so each of the three slot types has mass at least $1/M$ there.
+
+For $F_2$ omit deficits within $4K$ of $J,2J,M/2-J,M/2$, at most $40s^5M$ integers for large $M$. Then $h/2$ avoids the deleted depths with room for the offsets. The low contact depth $h-a_i$ avoids both the deleted depths and the central cutoff. So does the reflected depth $\min(J+h,M-1-J-h)$, since $h\ge H$ and the switch of ends is near $M/2-J$. These margins dominate $w$ and $cM$. The same point lower bound follows.
+
+Put $V=|E|+|F_1|+s^2|F_2|\le2s^2M$. There are $n-|S|$ mobile vertices and at least $n-1-|S|$ edges outside the induced forest on $S$. The weighted loss from $F_2$ is at most $40s^7M$. The missing end depths, first-window exceptions, separator and rounding losses together cost at most $20cM$. Thus the matching has value at least
+\[
+ n+(n/M)V-60s^7M. \tag{1}
+\]
+Within either resource type the reserve flags are independent. The unreserved weight in these windows is $(1-p)V+o(M)$ with high probability. Subtract (1) from $n$ plus this weight. Since $1-p-n/M\le10s^5+1/M$, the unmatched vertex count (including $S$) plus the weighted unused unreserved positions in these windows is at most
+\[
+ R=100s^7M. \tag{2}
+\]
+
+\newpage
+\section{Completing the injection}
+All reserve estimates here and below hold simultaneously with high probability. Conditional on the indices, a test of $O(M)$ bounded indicators in which each independent flag affects $O(1)$ terms has deviation at most $M^{2/3}$ except with probability $\exp(-\Omega(M^{1/3}))$ by bounded differences. We use only polynomially many tests, uniformly over the indices. Intersect these events with the event of Lemma~\ref{round}.
+
+For each set of at most two distinct earlier labels, test candidate labels in the middle half of $[0,M-1]$. Require the candidate and all incident lengths to those labels reserved, excluding coincidences and the midpoint. Success probability is at least $p^3$, even for shared flags. A flag controls at most one label and one length, affecting at most five candidates. Thus all these lists have size at least $p^3M/8$. Place each unmatched component in rooted order. Each vertex sees at most its earlier parent and one separator neighbor. The separator and greedy steps together consume at most $R$ labels and $3R$ lengths by (2). These exclude at most $R+12R<p^3M/8$ choices, since each length excludes at most four candidates. Matched placements used no reserves. The middle half avoids the band.
+
+Let $X$ be the vacancies in $[0,M-1]$ and $D$ the unused lengths in $[1,M-1]$. Restrict $X_0,D_0$ to those same intervals. Unused unreserved positions only decrease during the greedy step. With at most $3R$ consumed reserves of either type, (2) gives
+\begin{align}
+ |(X\dif X_0)\cap E|,\ |(D\dif D_0)\cap F_1|&\le500s^7 M,\label{near}\\
+ |(D\dif D_0)\cap F_2|&\le500s^5M,\label{second}\\
+ |X\dif X_0|&\le20s^5M,\qquad |D\dif D_0|\le3s^2M.\label{global}
+\end{align}
+For \eqref{second} divide the unused weight bound by $s^2$. For \eqref{global} use $|X|=M-n+1$, $|D|\le |X|+J$, reserve sizes $pM+o(M)$ and the consumed reserve bound. The possible excess $J$ in the global length count is precisely why we need \eqref{second}.
+
+\section{Matching lengths to new leaves}
+For each unused length $d\in[M,W-1]$ attach a leaf at $d$ to $v$. Let $Y$ consist of positions in this interval whose lengths were already used. These positions are vacant and $|D|=|X|+|Y|$ by counting, since $W$ is used on $vu$. For each $d\in D$ with deficit $h<K$ place a leaf at $J+h$ adjacent to $u$, since $W-(J+h)=d$. Remove these positions and lengths from $X,D$ to form $X',D'$.
+
+Join $d\in D'$ to $x\in X'\cup Y$ if some $x\pm d$ lies in $[0,M-1]\setminus X$. Using the original $X$ ensures every host belongs to $T$. To bound the degree of $d$ use only positions in $[0,M-1]$. Choose one legal sign deterministically for each eligible position, ignoring occupancy. The two end intervals give $L_d=\min(M,2(h+1))$ candidates. Test that $x$ is reserved and its host unreserved. The two label flags are distinct, giving probability $p(1-p)$. Each flag affects at most three tests, once as a candidate and at most twice as a host.
+
+\newpage
+\paragraph{Long lengths.}
+If $K\le h<H$, every candidate and host is in $E$ and none is in the band. The remaining length tail lies in $F_1$. Concentration of the tests and of the reserved count on the tail intersected with $F_1$, followed by \eqref{near}, gives
+\begin{align*}
+ |D'\cap[d,M-1]|&\le p(h+1)+501s^7M,\\
+ \deg(d)&\ge 2p(1-p)(h+1)-1501s^7M.
+\end{align*}
+The degree exceeds the tail bound since $p(1-2p)K>2002s^7M$.
+
+\paragraph{Other lengths.}
+For $h\ge H$, use \eqref{global} for labels and subtract at most $K$ candidates removed in the band. This gives
+\[
+ \deg(d)\ge p(1-p)L_d-63s^5M .
+\]
+When $L_d<M$, the remaining length tail lies in $F_1\cup F_2$. Thus by \eqref{near} and \eqref{second},
+\[
+ |D'\cap[d,M-1]|\le p(h+1)+1001s^5M.
+\]
+The degree again exceeds this bound, since $p(1-2p)H>1064s^5M$. When $L_d=M$ the degree exceeds $4pM/5$.
+
+\paragraph{Vacancies, including the high positions.}
+For every potential vacancy $x$ in $[0,W-1]$ other than a large separator label test $2J\le d\le\lfloor M/3\rfloor$ with host $y=x+d$ when $x\le(M-1)/2$ and $y=x-d$ otherwise. Even for $x\in Y$ the host lies in $[0,M-1]$. Require $d$ reserved and $y$ unreserved. A shared flag requires $y-d=a_i$ for a large low label or $y+d=W$ for reflection. For either sign one equation forces $x$ to be an occupied separator label and the other costs at most one $d$ per large index. Each flag affects at most two tests. No tested length was removed in the band step. By \eqref{global}, every $x\in X'\cup Y$ satisfies
+\[
+ \deg(x)\ge p(1-p)(\lfloor M/3\rfloor-2J)-4s^2M>pM/4.
+\]
+Testing all such $x$ before choosing the injection avoids conditioning on a vacancy.
+
+\paragraph{Conclusion of the proof of Theorem~\ref{main}.}
+For a nonempty subset of $D'$ of size at most $4pM/5$ apply the length estimates to its smallest member. Its degree alone suffices. For a larger subset the complement in $D'$ has size at most $(s-4p/5)M+J+2<pM/4$, so every vacancy is adjacent to the subset. Hall's theorem gives a perfect matching. Realize each pair by its leaf at the chosen original host. The labels exhaust $[0,W]$ and the lengths exhaust $[1,W]$. Since $W/m\to(1+s^2)/(1-s)<1+\varepsilon$, the asserted budget follows. This contradicts any subsequence of failures. \hfill$\square$
+
+
+\section{Exact budgets and forbidden parents}
+\begin{theorem}\label{avoid}
+There are an absolute $\delta>0$ and a function $r_0(n)=o(n)$ such that for every sufficiently large tree of order $n$ and every integer
+$r_0(n)\le r\le\delta n$, exactly $r$ leaves may be added with the prescribed extreme labels of Theorem~\ref{main}. Any set of at most
+\[
+                  r^6/(10^4 n^5)
+\]
+original vertices other than $u,v$ may be forbidden as parents of these leaves. The function can be chosen so that even at its lower endpoint the permitted number tends to infinity.
+\end{theorem}
+\begin{proof}
+First keep $s$ fixed. The forced placements up to the last matching use only $v,u$ as hosts. In the matching graph remove every adjacency requiring a forbidden host, retaining it if some allowed host works. Each forbidden vertex rules out at most two vacancies per length, and at most one length per vacancy. Thus even a set of size $s^6M/10$ costs at most $s^6 M/5$ neighbors per length and $s^6 M/10$ per vacancy.
+
+For $K\le h<H$ the margin over the tail bound is at least $p(1-2p)K-2002s^7M>s^6M/2$. For the other nonsaturated lengths it is at least $p(1-2p)H-1064s^5M>s^3M/8$. The saturated lengths have degree above $0.9pM$ and the vacancies above $0.3pM$ by the displayed estimates of Section~8, for large $M$. Hence all comparisons used in Hall's argument persist. The proof even permits arbitrary deletions with these row and column bounds after seeing the injection.
+
+Take $\delta=10^{-10}$. Fix $0<\alpha<\delta$. If there are arbitrarily large failures with $\alpha n\le r\le\delta n$, pass to a subsequence on which $r/n\to\lambda\in[\alpha,\delta]$. Choose $s>0$ with $(s+s^2)/(1-s)=\lambda$. This strictly increasing function starts at zero and exceeds $s$, so $s<10^{-8}$. Put $M=\lfloor n/(1-s)\rfloor$, $J=n+r-M$, so $W=n+r-1$ and $J=s^2M+o(M)$. Use the construction with these actual integer parameters and the original $K,H,c,p$. In Section~5 the number of removed depths is independent of the location of the deleted interval. In Section~6 the excluded neighborhoods of $J,2J,M/2-J$ follow the actual $J$, and $J/H\to4$. The weighted shortfall estimate uses $n/M=1-s+O(1/M)$. In Sections~7 and 8 the terms using the size of $J$ have fixed slack, and the band identity $W-(J+h)=M-1-h$ remains exact. Thus all estimates apply. Finally $r/n<2s$ eventually, so $r^6/(10^4 n^5)<s^6M/10$. This contradicts failure.
+
+Apply the conclusion successively with $\alpha=\delta/2^i$, $i\ge1$, increasing the order thresholds strictly. On each resulting interval take $r_0(n)=\max(\lceil\alpha n\rceil,\lceil n^{9/10}\rceil)$. This gives both assertions.
+\end{proof}
+\section{Fixing the final order}
+The construction also works backwards from the desired size. This changes the quantifiers in a useful way. We can choose the part of a given tree that must survive before attempting to label it.
+
+\begin{corollary}\label{repair}
+There is a function $r(N)=o(N)$ such that for every sufficiently large $N$ the following statements hold.
+\begin{enumerate}
+\item Every tree on $N-r(N)$ vertices with a specified oriented edge has a graceful completion on exactly $N$ vertices by adding leaves at original vertices, with the specified endpoints labeled $0,N-1$ in order.
+\item In an $N$-vertex tree choose any connected induced subtree of order $N-r(N)$ containing the specified edge. One can retain this entire subtree and obtain a graceful tree with those extreme labels in at most $r(N)$ leaf moves. A move detaches a current leaf and attaches it to a new parent.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For fixed small $s$ set
+\[
+ M=\lfloor N/(1+s^2)\rfloor,\quad J=N-M,\quad n=\lfloor(1-s)M\rfloor.
+\]
+Then $W=N-1$, $J=s^2M+O(1)$ and $n=(1-s)M+O(1)$. The proof uses only these estimates. The inequality $nb<1-p$ has fixed slack, and the change to the weighted shortfall is $O(1)$. We obtain the first assertion for all sufficiently large $N$ with $(N-n)/N\to(s+s^2)/(1+s^2)$. Choose $s$ tending to zero in steps, increasing the thresholds so that $(N-n)/N\le2s$ at each step. This defines a single function $r(N)=N-n$.
+
+Apply the first assertion to the chosen subtree. Assign the outside vertices bijectively to the new leaves. Order them by successively pruning leaves outside the subtree in the original tree. In that order move each directly to its assigned parent within the subtree, skipping unchanged edges. Earlier moves never give a child to an outside vertex. Hence every vertex is a leaf when required and the resulting tree realizes the completion.
+\end{proof}
+
+One may always grow the retained subtree from the specified edge. When at least $r(N)$ original leaves lie away from its endpoints, one can instead select any $r(N)$ of those leaves to move. The final bijection on the original vertex set gives distinct lengths on all $N-r(N)-1$ retained edges. The intermediate trees need not be graceful, and the final adjacencies can differ from the original ones.
+
+\paragraph{Prescribing initial growth.}
+Any smaller tree containing the edge may first be grown arbitrarily to $N-r(N)$ vertices. Only the last $r(N)$ additions require free choice of parents. They may use vertices added in the first stage, so the distance-one guarantee is relative to the intermediate tree.
+
+\newpage
+\section{Scope of the computational checks}
+The argument is asymptotic. The accompanying Python programs test finite identities and matching instances. None of the numerical tests is needed as a premise of the proof.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\hline
+Check & Cases\\ \hline
+Offset triples for the component distribution & 243,356\\
+Poisson event patterns for the rounding calculation & 118,098\\
+Oriented-edge injections tested & 20,504\\
+Of these, admitting the specified matching & 16,734\\
+Successful matches reusing a high position & 5,032\\
+Successful matches with both endpoints internal & 8,004\\ \hline
+\end{tabular}
+\end{center}
+
+The separate margin check uses exact rational arithmetic for the forbidden-parent bounds. The last two rows can overlap. The oriented-edge test uses trees of orders two through seven, $M=n+2$ and $J=K=2$. It checks the completed label and length sets and verifies that every added leaf has an original host. The 3,770 failed matchings illustrate why the vacant band alone does not suffice. The test inputs need not meet the distribution estimates. A failed matching for one fixed injection says nothing about another injection of the same tree.
+
+\paragraph{Open questions.}
+Can one give an explicit sublinear function bounding the required number of leaves? Can the forbidden set have size proportional to the number added? Even when the retained subtree is prescribed, the completion does not restore arbitrary deleted branches.
+\begin{thebibliography}{9}\small
+\bibitem{dumas} J.~Dumas, \emph{Almost all trees are graceful}, 2026.
+\href{https://aixiv.online/pdf/2612.03218}{aiXiv:2612.03218}.
+\bibitem{lpw} S.~Letzter, A.~Pokrovskiy and E.~Williams, \emph{On the gracesize of trees}, 2025, revised 2026.
+\href{https://arxiv.org/abs/2511.11331}{arXiv:2511.11331}.
+\bibitem{oke} O.~Okechukwu, \emph{Graceful supertrees with at most $2m-\operatorname{diam}(T)$ edges}, 2026.
+\href{https://arxiv.org/abs/2611.01340}{arXiv:2611.01340}.
+\bibitem{two} A.~Younso (project director), \emph{Graceful leaf extensions with two adjacent anchors}, 2026. \href{https://github.com/Aky-lab/graceful-two-anchors/releases/tag/v1.1}{Release v1.1}.
+\bibitem{poly} A.~Younso (project director), \emph{Polynomial thresholds for graceful leaf extensions of arbitrary trees}, 2026.
+\href{https://hexagonmath.org/2611.01141}{Hexagon 2611.01141}.
+\bibitem{large} A. Younso (project director), \emph{Every sufficiently large tree is graceful}, \href{https://aixiv.science/abs/aixiv.261213.000015}{aiXiv 261213.000015}, 2026.
+\end{thebibliography}
+
+\paragraph{Contributions and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the argument and computational tests. Codex prepared the manuscript and checked the proof and finite examples. No independent peer review or formal verification is claimed. We welcome support from AI laboratories for model access and computing time to formalize the argument and pursue effective bounds.
+\end{document}
